@@ -3,147 +3,296 @@
   "type": "device",
   "name": "Domintell / Teletask",
   "description": {
-    "en": "Domotique filaire belge",
-    "fr": "Intégration Domintell / Teletask pour Gladys Assistant.",
-    "de": "Domintell / Teletask-Integration für Gladys Assistant.",
-    "es": "Integración de Domintell / Teletask para Gladys Assistant."
+    "en": "Control Domintell wired home automation outputs locally",
+    "fr": "Pilotez en local les sorties de votre domotique filaire Domintell",
+    "de": "Domintell-Ausgänge der verdrahteten Hausautomation lokal steuern",
+    "es": "Controle en local las salidas de su domótica cableada Domintell"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-domintell-teletask:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-domintell-teletask/main/cover.png",
   "categories": ["protocols", "lighting"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Connect Gladys to your Domintell gateway (DGQG or DNET) on the local network, then list the outputs to control. Teletask is not supported yet.",
+        "fr": "Connectez Gladys à votre passerelle Domintell (DGQG ou DNET) du réseau local, puis listez les sorties à piloter. Teletask n'est pas encore pris en charge.",
+        "de": "Verbinden Sie Gladys mit Ihrem Domintell-Gateway (DGQG oder DNET) im lokalen Netz und listen Sie die Ausgänge auf. Teletask wird noch nicht unterstützt.",
+        "es": "Conecte Gladys a su pasarela Domintell (DGQG o DNET) en la red local y liste las salidas a controlar. Teletask aún no es compatible."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Gateway address",
+        "fr": "Adresse de la passerelle",
+        "de": "Gateway-Adresse",
+        "es": "Dirección de la pasarela"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address or host name of the Domintell gateway.",
+        "fr": "Adresse IP ou nom d'hôte de la passerelle Domintell.",
+        "de": "IP-Adresse oder Hostname des Domintell-Gateways.",
+        "es": "Dirección IP o nombre de host de la pasarela Domintell."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Secured WebSocket port of the gateway (17481 by default).",
+        "fr": "Port WebSocket sécurisé de la passerelle (17481 par défaut).",
+        "de": "Port des gesicherten WebSockets des Gateways (Standard 17481).",
+        "es": "Puerto WebSocket seguro de la pasarela (17481 por defecto)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 17481,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "User name",
+        "fr": "Nom d'utilisateur",
+        "de": "Benutzername",
+        "es": "Nombre de usuario"
+      },
+      "description": {
+        "en": "Gateway user. Leave empty for a gateway without user management.",
+        "fr": "Utilisateur de la passerelle. Laissez vide sans gestion d'utilisateurs.",
+        "de": "Gateway-Benutzer. Leer lassen ohne Benutzerverwaltung.",
+        "es": "Usuario de la pasarela. Déjelo vacío sin gestión de usuarios."
+      },
+      "required": false
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": false
+    },
+    {
+      "key": "outputs",
+      "type": "string",
+      "label": {
+        "en": "Outputs",
+        "fr": "Sorties",
+        "de": "Ausgänge",
+        "es": "Salidas"
+      },
+      "description": {
+        "en": "Entries separated by ';', each MODULE:SERIAL:CHANNEL:light|switch:Name.",
+        "fr": "Entrées séparées par « ; », chacune MODULE:SÉRIE:CANAL:light|switch:Nom.",
+        "de": "Einträge durch „;“ getrennt, jeweils MODUL:SERIE:KANAL:light|switch:Name.",
+        "es": "Entradas separadas por «;», cada una MÓDULO:SERIE:CANAL:light|switch:Nombre."
+      },
+      "placeholder": {
+        "en": "BIR:0A1B2C:1:light:Kitchen; BIR:0A1B2C:2:switch:Pump",
+        "fr": "BIR:0A1B2C:1:light:Cuisine; BIR:0A1B2C:2:switch:Pompe",
+        "de": "BIR:0A1B2C:1:light:Küche; BIR:0A1B2C:2:switch:Pumpe",
+        "es": "BIR:0A1B2C:1:light:Cocina; BIR:0A1B2C:2:switch:Bomba"
+      },
+      "required": false
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "output_changed",
+      "label": {
+        "en": "Output changed",
+        "fr": "Sortie modifiée",
+        "de": "Ausgang geändert",
+        "es": "Salida modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An output switched on or off, from Gladys or from a wall switch.",
+        "fr": "Une sortie s'est allumée ou éteinte, depuis Gladys ou un interrupteur.",
+        "de": "Ein Ausgang wurde ein- oder ausgeschaltet, über Gladys oder einen Schalter.",
+        "es": "Una salida se encendió o apagó, desde Gladys o un interruptor."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Output",
+            "fr": "Sortie",
+            "de": "Ausgang",
+            "es": "Salida"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumée",
+                "de": "Ein",
+                "es": "Encendida"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteinte",
+                "de": "Aus",
+                "es": "Apagada"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Output name",
+            "fr": "Nom de la sortie",
+            "de": "Name des Ausgangs",
+            "es": "Nombre de la salida"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gateway_connection",
+      "label": {
+        "en": "Gateway connection changed",
+        "fr": "Connexion passerelle modifiée",
+        "de": "Gateway-Verbindung geändert",
+        "es": "Conexión de pasarela modificada"
+      },
+      "description": {
+        "en": "The gateway connected or became unreachable.",
+        "fr": "La passerelle s'est connectée ou est devenue injoignable.",
+        "de": "Das Gateway wurde verbunden oder ist nicht erreichbar.",
+        "es": "La pasarela se conectó o dejó de ser accesible."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "options": [
+            {
+              "value": "connected",
+              "label": {
+                "en": "Connected",
+                "fr": "Connectée",
+                "de": "Verbunden",
+                "es": "Conectada"
+              }
+            },
+            {
+              "value": "disconnected",
+              "label": {
+                "en": "Disconnected",
+                "fr": "Déconnectée",
+                "de": "Getrennt",
+                "es": "Desconectada"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_output",
+      "label": {
+        "en": "Set an output",
+        "fr": "Piloter une sortie",
+        "de": "Ausgang schalten",
+        "es": "Controlar una salida"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Switch an output on, off, or toggle it.",
+        "fr": "Allume, éteint ou inverse une sortie.",
+        "de": "Schaltet einen Ausgang ein, aus oder um.",
+        "es": "Enciende, apaga o invierte una salida."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,26 +300,112 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Output",
+            "fr": "Sortie",
+            "de": "Ausgang",
+            "es": "Salida"
+          },
           "required": true
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Action",
+            "fr": "Action",
+            "de": "Aktion",
+            "es": "Acción"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "Switch on",
+                "fr": "Allumer",
+                "de": "Einschalten",
+                "es": "Encender"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Switch off",
+                "fr": "Éteindre",
+                "de": "Ausschalten",
+                "es": "Apagar"
+              }
+            },
+            {
+              "value": "toggle",
+              "label": {
+                "en": "Toggle",
+                "fr": "Inverser",
+                "de": "Umschalten",
+                "es": "Invertir"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "applied",
+          "type": "string",
+          "label": {
+            "en": "Applied state",
+            "fr": "État appliqué",
+            "de": "Angewendeter Zustand",
+            "es": "Estado aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Refresh the statuses",
+        "fr": "Rafraîchir les états",
+        "de": "Zustände aktualisieren",
+        "es": "Actualizar los estados"
+      },
+      "description": {
+        "en": "Ask the gateway to report every output again.",
+        "fr": "Demande à la passerelle de renvoyer toutes les sorties.",
+        "de": "Fordert das Gateway auf, alle Ausgänge erneut zu melden.",
+        "es": "Pide a la pasarela que informe de nuevo de todas las salidas."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "refreshed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Statuses requested",
+            "fr": "États demandés",
+            "de": "Zustände angefordert",
+            "es": "Estados solicitados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "gateway_status",
+      "label": {
+        "en": "Domintell gateway",
+        "fr": "Passerelle Domintell",
+        "de": "Domintell-Gateway",
+        "es": "Pasarela Domintell"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Gateway connection, live outputs and a refresh button.",
+        "fr": "Connexion de la passerelle, sorties en direct et bouton de rafraîchissement.",
+        "de": "Gateway-Verbindung, Ausgänge live und Aktualisieren-Schaltfläche.",
+        "es": "Conexión de la pasarela, salidas en vivo y botón de actualización."
       },
       "icon": "activity",
       "action_timeout_seconds": 15
