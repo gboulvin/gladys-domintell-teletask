@@ -1,21 +1,29 @@
 # Domintell / Teletask
 
-Domintell / Teletask-Integration für Gladys Assistant.
+Steuern Sie die Ausgänge (Lichter, Relais) einer verdrahteten Domintell-Hausautomation lokal über Gladys.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
+1. Öffnen Sie in Gladys **Integrationen** und den Store für externe Integrationen.
 2. Suchen Sie **Domintell / Teletask** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+3. Warten Sie, bis der Container gestartet ist.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Tragen Sie die **Gateway-Adresse** (DGQG02/04 oder DNET01/02 im lokalen Netz), den **Port** (Standard 17481) sowie **Benutzername** / **Passwort** ein, falls das Gateway Benutzer verwaltet. Listen Sie Ihre Ausgänge unter **Ausgänge** auf, durch `;` getrennt, jeweils als `MODUL:SERIE:KANAL:light|switch:Name`, zum Beispiel `BIR:0A1B2C:1:light:Küche; BIR:0A1B2C:2:switch:Pumpe`. `light` oder `switch` ist optional (Standard: switch). Prüfen Sie die Anmeldung mit **Verbindung testen** und speichern Sie: Die Ausgänge erscheinen im Entdeckungs-Tab.
 
-## Verwendung
+## Szenen und Dashboards
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+- Auslöser **Ausgang geändert**: ein Ausgang wurde ein- oder ausgeschaltet (Filter nach Ausgang und Zustand; Variablen `name`, `state`).
+- Auslöser **Gateway-Verbindung geändert**: das Gateway wurde verbunden oder ist nicht erreichbar.
+- Aktion **Ausgang schalten**: ein-, ausschalten oder umschalten.
+- Aktion **Zustände aktualisieren**: das Gateway meldet alle Ausgänge erneut.
+- Widget **Domintell-Gateway**: Verbindung, Ausgänge live und Aktualisieren-Schaltfläche.
+
+## Einschränkungen
+
+Die Integration spricht nur in Ihrem lokalen Netz mit dem Gateway. Unterstützt werden nur Ein/Aus-Ausgänge; Dimmer, Rollläden, Sensoren und **Teletask** sind noch nicht umgesetzt. Die Befehlssyntax folgt der LightProtocol-Dokumentation von Domintell und wurde noch nicht an echter Hardware geprüft: Bitte melden Sie Abweichungen in den Issues.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-domintell-teletask/issues).
+Melden Sie Probleme in den Issues des Repositorys; veröffentlichen Sie dort nie Ihr Passwort.

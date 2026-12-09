@@ -1,6 +1,6 @@
 # Domintell / Teletask
 
-Domotique filaire belge
+Belgian wired home automation: control Domintell outputs locally (Teletask not supported yet).
 
 _Intégration Domintell / Teletask pour Gladys Assistant._
 

@@ -1,21 +1,29 @@
 # Domintell / Teletask
 
-Integración de Domintell / Teletask para Gladys Assistant.
+Controle desde Gladys, en local, las salidas (luces, relés) de una instalación domótica cableada Domintell.
 
 ## Instalación
 
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
+1. En Gladys, abra **Integraciones** y la tienda de integraciones externas.
 2. Busque **Domintell / Teletask** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+3. Espere a que arranque el contenedor.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Indique la **Dirección de la pasarela** (DGQG02/04 o DNET01/02 de su red local), el **Puerto** (17481 por defecto) y el **Nombre de usuario** / la **Contraseña** si la pasarela gestiona usuarios. Liste sus salidas en **Salidas**, separadas por `;`, cada una como `MÓDULO:SERIE:CANAL:light|switch:Nombre`, por ejemplo `BIR:0A1B2C:1:light:Cocina; BIR:0A1B2C:2:switch:Bomba`. `light` o `switch` es opcional (switch por defecto). Use **Probar la conexión** para comprobar el acceso y guarde: las salidas aparecen en la pestaña de descubrimiento.
 
-## Uso
+## Escenas y paneles
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+- Disparador **Salida modificada**: una salida se encendió o apagó (filtro por salida y estado; variables `name`, `state`).
+- Disparador **Conexión de pasarela modificada**: la pasarela se conectó o dejó de ser accesible.
+- Acción **Controlar una salida**: encender, apagar o invertir una salida.
+- Acción **Actualizar los estados**: pedir a la pasarela que informe de todas las salidas.
+- Widget **Pasarela Domintell**: conexión, salidas en vivo y botón de actualización.
+
+## Límites
+
+La integración solo habla con la pasarela en su red local. Solo se admiten salidas de encendido/apagado; reguladores, persianas, sensores y **Teletask** aún no están implementados. La sintaxis de los comandos sigue la documentación LightProtocol de Domintell y aún no se ha probado con hardware real: comunique cualquier diferencia en las issues.
 
 ## Ayuda
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-domintell-teletask/issues).
+Comunique los problemas en las issues del repositorio; nunca publique su contraseña.

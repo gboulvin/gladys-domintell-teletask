@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#1f2a44"/>
+  <rect x="0" y="400" width="800" height="134" fill="#16203a"/>
+  <g transform="translate(400 190)">
+    <path d="M-110 20 L0 -80 L110 20 L110 110 L-110 110 Z" fill="#2f4170" stroke="#f2a900" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="-22" y="40" width="44" height="70" rx="4" fill="#f2a900"/>
+    <circle cx="-62" cy="50" r="14" fill="#ffe08a"/>
+    <circle cx="62" cy="50" r="14" fill="#ffe08a"/>
+  </g>
+  <path d="M60 330 H340 M460 330 H740 M60 350 H250 M550 350 H740" stroke="#f2a900" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <circle cx="340" cy="330" r="8" fill="#f2a900"/><circle cx="460" cy="330" r="8" fill="#f2a900"/>
+  <text x="400" y="450" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Domintell / Teletask</text>
+  <text x="400" y="495" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#f2a900">Gladys Assistant</text>
+</svg>
