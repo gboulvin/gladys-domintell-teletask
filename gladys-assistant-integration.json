@@ -8,8 +8,8 @@
     "de": "Domintell-Ausgänge der verdrahteten Hausautomation lokal steuern",
     "es": "Controle en local las salidas de su domótica cableada Domintell"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-domintell-teletask:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-domintell-teletask:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-domintell-teletask/main/cover.png",
   "categories": ["protocols", "lighting"],
